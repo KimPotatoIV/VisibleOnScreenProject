@@ -1,0 +1,75 @@
+[gd_scene load_steps=10 format=3 uid="uid://b0xi2arusxf20"]
+
+[ext_resource type="Texture2D" uid="uid://c4r11awydp67s" path="res://scenes/cactus/cactus_sheet.png" id="1_ffjop"]
+[ext_resource type="Script" uid="uid://bey3qa2amy44q" path="res://scenes/cactus/cactus.gd" id="1_t3ihd"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_t3ihd"]
+atlas = ExtResource("1_ffjop")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7r3pu"]
+atlas = ExtResource("1_ffjop")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1ajae"]
+atlas = ExtResource("1_ffjop")
+region = Rect2(32, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_15t5m"]
+atlas = ExtResource("1_ffjop")
+region = Rect2(48, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4nekp"]
+atlas = ExtResource("1_ffjop")
+region = Rect2(64, 0, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_raxom"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_t3ihd")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7r3pu")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1ajae")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_15t5m")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4nekp")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_15t5m")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1ajae")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7r3pu")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 16.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_1qbto"]
+height = 32.0
+
+[node name="Cactus" type="Area2D"]
+script = ExtResource("1_t3ihd")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+scale = Vector2(2, 2)
+sprite_frames = SubResource("SpriteFrames_raxom")
+animation = &"idle"
+autoplay = "idle"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CapsuleShape2D_1qbto")
+
+[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="."]
+position = Vector2(0, 2.38419e-07)
+scale = Vector2(1, 1.6)
